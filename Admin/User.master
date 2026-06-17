@@ -1,0 +1,384 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="~/Admin/User.master.cs" Inherits="Admin_User" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no">
+    <meta name="theme-color" content="#060818">
+    <title>Dashboard | Concepts Arts</title>
+    <link rel="icon" type="image/x-icon" href="/assets/img/favicon.png" />
+    <!-- BEGIN GLOBAL MANDATORY STYLES -->
+    <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
+    <link href="css/bootstrap/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="css/plugins.css" rel="stylesheet" type="text/css" />
+    <link href="plugins/flatpickr/flatpickr.css" rel="stylesheet" type="text/css">
+    <!-- END GLOBAL MANDATORY STYLES -->
+    <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM STYLES -->
+    <link href="plugins/apex/apexcharts.css" rel="stylesheet" type="text/css">
+    <link href="css/dashboard/dash_1.css" rel="stylesheet" type="text/css" />
+    <link href="css/scrollspyNav.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="plugins/table/datatable/datatables.css">
+    <link rel="stylesheet" type="text/css" href="plugins/table/datatable/dt-global_style.css">
+    <link rel="stylesheet" href="plugins/font-icons/fontawesome/css/regular.css">
+    <link rel="stylesheet" href="plugins/font-icons/fontawesome/css/fontawesome.css">
+    <link rel="stylesheet" type="text/css" href="css/forms/theme-checkbox-radio.css">
+    <link rel="stylesheet" type="text/css" href="css/forms/switches.css">
+    <link rel="stylesheet" href="plugins/summernote/dist/summernote.css" />
+    <script src="plugins/sweetalerts/promise-polyfill.js"></script>
+    <link href="plugins/sweetalerts/sweetalert2.min.css" rel="stylesheet" type="text/css" />
+    <link href="plugins/sweetalerts/sweetalert.css" rel="stylesheet" />
+    <link href="plugins/file-upload/file-upload-with-preview.min.css" rel="stylesheet" type="text/css" />
+    <link href="css/fSelect.css" rel="stylesheet" />
+    <link href="plugins/select2/select2.min.css" rel="stylesheet" />
+    <link href="css/apps/mailing-chat.css" rel="stylesheet" />
+    <link href="css/components/tabs-accordian/custom-tabs.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="css/widgets/modules-widgets.css">
+    <link href="plugins/drag-and-drop/dragula/dragula.css" rel="stylesheet" type="text/css" />
+    <link href="plugins/drag-and-drop/dragula/example.css" rel="stylesheet" type="text/css" />
+    <style>
+        .note-editor .btn {
+            box-shadow: none;
+        }
+
+        .container .container {
+            max-width: 100%;
+        }
+
+        label {
+            margin-bottom: .2rem !important;
+            margin-top: .5rem !important;
+            font-weight: 700;
+        }
+
+
+        /*   .sidebar-theme {
+            background: #2A007C !important;
+        }*/
+
+
+
+
+
+        td .archiveItem {
+            color: red !important;
+        }
+
+
+        td .deleteItem {
+            color: red !important;
+        }
+
+
+        /*#sidebar .theme-brand li.theme-logo img{
+            filter:grayscale(1);    
+        }*/
+        .navbar {
+            background: #ab864f;
+        }
+
+        .tox-promotion {
+            display: none;
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <!-- BEGIN LOADER -->
+            <%-- <div id="load_screen">
+                <div class="loader">
+                    <div class="loader-content">
+                        <div class="spinner-grow align-self-center"></div>
+                    </div>
+                </div>
+            </div>--%>
+            <!--  END LOADER -->
+            <!--  BEGIN NAVBAR  -->
+            <div class="header-container fixed-top">
+                <header class="header navbar navbar-expand-sm">
+                    <a href="javascript:void(0);" class="sidebarCollapse" data-placement="bottom">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+                            <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></a>
+
+                    <ul class="navbar-item flex-row">
+                        <li class="nav-item align-self-center page-heading">
+                            <div class="page-header">
+                                <div class="page-title">
+                                    <h3></h3>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                    <ul class="navbar-item flex-row search-ul">
+
+
+
+                        <li class="nav-item align-self-center search-animated" style="display: none !important;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search toggle-search">
+                                <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <div class="form-inline search-full form-inline search" role="search">
+                                <div class="search-bar">
+                                    <input type="text" class="form-control search-form-control  ml-lg-auto" placeholder="Search...">
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                    <ul class="navbar-item flex-row navbar-dropdown">
+                        <li class="nav-item dropdown notification-dropdown">
+                            <a href="<%=strDashLink %>" class="nav-link dropdown-toggle bs-tooltip" data-toggle='tooltip' data-placement='top' title='' data-original-title='Dashboard'>
+                                <svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-home'>
+                                    <path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'></path><polyline points='9 22 9 12 15 12 15 22'></polyline></svg>
+                            </a></li>
+                        <li class="nav-item dropdown user-profile-dropdown  order-lg-0 order-1">
+                            <a href="javascript:void(0);" class="nav-link dropdown-toggle user" id="userProfileDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            </a>
+                            <div class="dropdown-menu position-absolute" aria-labelledby="userProfileDropdown">
+                                <div class="">
+                                    <div class="dropdown-item">
+                                        <a class="" href="my-profile.aspx">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user">
+                                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                            My Profile</a>
+                                    </div>
+                                    <div class="dropdown-item">
+                                        <asp:LinkButton ID="btnLock" runat="server" OnClick="btnLock_Click">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-lock">
+                                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                            Lock Screen</asp:LinkButton>
+                                    </div>
+                                    <div class="dropdown-item">
+                                        <a class="" href="change-password.aspx">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-unlock">
+                                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>
+                                            Password Change</a>
+                                    </div>
+
+                                    <div class="dropdown-item">
+                                        <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click">
+                                  
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-log-out">
+                                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                                            Sign Out</asp:LinkButton>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </header>
+            </div>
+            <!--  END NAVBAR  -->
+            <!--  BEGIN MAIN CONTAINER  -->
+            <div class="main-container sidescroll" id="container">
+                <div class="overlay"></div>
+                <div class="cs-overlay"></div>
+                <div class="search-overlay"></div>
+                <!--  BEGIN SIDEBAR  -->
+                <div class="sidebar-wrapper sidebar-theme">
+
+                    <nav id="sidebar">
+
+                        <ul class="navbar-nav theme-brand flex-row  text-center">
+                            <li class="nav-item theme-logo">
+                                <a href="<%=strDashLink %>">
+                                    <img src="/assets/img/favicon.png" class="navbar-logo" alt="logo" />
+                                </a>
+                            </li>
+                            <li class="nav-item theme-text">
+                                <a href="<%=strDashLink %>" class="nav-link">WELCOME</a>
+                            </li>
+                            <li class="nav-item toggle-sidebar">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-left sidebarCollapse">
+                                    <line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            </li>
+                        </ul>
+                        <div class="shadow-bottom"></div>
+                        <ul class="list-unstyled menu-categories" id="accordionExample">
+                            <%=strMenuLink %>
+                        </ul>
+                    </nav>
+                </div>
+                <!--  END SIDEBAR  -->
+                <div id="content" class="main-content">
+                    <div class="container">
+                        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                        </asp:ContentPlaceHolder>
+                    </div>
+                    <div class="footer-wrapper">
+                        <div class="footer-section f-section-1">
+                            <p class="poweredby">Powered By : <a href="https://www.nextwebi.com">Nextwebi</a></p>
+                        </div>
+                        <div class="footer-section f-section-2">
+                            <p class="">
+                                Coded with
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-heart">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- BEGIN GLOBAL MANDATORY SCRIPTS -->
+        <script src="js/jquery-3.3.1.min.js"></script>
+        <script src="js/fSelect.js"></script>
+        <script src="js/bootstrap/popper.min.js"></script>
+        <script src="js/bootstrap/bootstrap.min.js"></script>
+        <script src="plugins/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+        <script src="plugins/select2/select2.min.js"></script>
+        <script src="js/app1.js"></script>
+        <script>
+            $(document).ready(function () {
+                App.init();
+            });
+        </script>
+        <script src="js/custom.js"></script>
+        <script src="plugins/sweetalerts/sweetalert2.min.js"></script>
+
+        <script src="plugins/sweetalerts/custom-sweetalert.js"></script>
+        <!-- END GLOBAL MANDATORY SCRIPTS -->
+        <script src="plugins/flatpickr/flatpickr.js"></script>
+        <script>
+            var f1 = flatpickr(document.getElementsByClassName('datepicker'), {
+                //enableTime: true,
+                dateFormat: "d/M/Y",
+            });
+        </script>
+        <script>
+            var f1 = flatpickr(document.getElementsByClassName('datepickerCurrent'), {
+                minDate: "today",
+                dateFormat: "d/M/Y",
+            });
+        </script>
+        <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM SCRIPTS -->
+        <script src="plugins/apex/apexcharts.min.js"></script>
+        <script src="js/authentication/login.js"></script>
+        <script src="js/dashboard/dash_1.js"></script>
+        <script src="js/mailbox-chat2.js"></script>
+        <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM SCRIPTS -->
+        <script src="plugins/drag-and-drop/dragula/dragula.min.js"></script>
+        <script src="plugins/drag-and-drop/dragula/custom-dragula.js"></script>
+        <script src="plugins/file-upload/file-upload-with-preview.min.js"></script>
+        <script> 
+            var secondUpload = new FileUploadWithPreview('mySecondImage')
+            //var secondUpload2 = new FileUploadWithPreview('my3rdImage')
+        </script>
+        <script src="plugins/summernote/dist/summernote.js"></script>
+        <script src="plugins/table/datatable/datatables.js"></script>
+        <script src="plugins/tinymce/tinymce.min.js"></script>
+        <!-- end page scripts -->
+        <!-- initialize page scripts -->
+        <script type="text/javascript">
+            function isNumber(evt) {
+                evt = (evt) ? evt : window.event;
+                var charCode = (evt.which) ? evt.which : evt.keyCode;
+                switch (charCode < 48 || charCode > 57 || charCode == 46) {
+                    case true: return false; break;
+                    case false: return true; break;
+                }
+            };
+
+            $(document).ready(function () {
+                //setTimeout(function ()
+                //{
+                //    if ($('#ContentPlaceHolder1_lblStatus').length > 0)
+                //    {
+                //        $('#ContentPlaceHolder1_lblStatus').text("");
+                //        $('#ContentPlaceHolder1_lblStatus').attr("style","display:none");
+                //    }
+                //}, 3000);
+
+                //$(".basic").select2({
+                //    tags: true,
+                //});
+                //$('.summernote').summernote();
+                tinymce.init({
+                    selector: 'textarea.summernote',
+                    plugins: [
+                        'advlist', 'autolink', 'link', 'image', 'lists', 'charmap', 'preview', 'anchor', 'pagebreak',
+                        'searchreplace', 'wordcount', 'visualblocks', 'code', 'fullscreen', 'insertdatetime', 'media',
+                        'table', 'emoticons', 'template', 'help'
+                    ],
+                    toolbar: 'undo redo | styles | bold italic | alignleft aligncenter alignright alignjustify | ' +
+                        'bullist numlist outdent indent | link image | print preview media fullscreen | ' +
+                        'forecolor backcolor emoticons | help',
+
+                    menubar: 'file edit view insert format tools table help',
+
+                });
+
+                $('.summernote-air').summernote({
+                    airMode: true,
+                });
+                $('.myTable').DataTable({
+                    "pagingType": "full_numbers",
+                    "oLanguage": {
+                        "oPaginate": {
+                            "sFirst": '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg>',
+                            "sPrevious": '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-left"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>',
+                            "sNext": '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>',
+                            "sLast": '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"><polyline points="9 18 15 12 9 6"></polyline></svg>'
+                        },
+                        "sInfo": "Showing page _PAGE_ of _PAGES_",
+                        "sSearch": '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>',
+                        "sSearchPlaceholder": "Search...",
+                        "sLengthMenu": "Results :  _MENU_",
+                    },
+                    "stripeClasses": [],
+                    "lengthMenu": [30, 50, 100, 200],
+                    "pageLength": 30
+                });
+                Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+                function EndRequestHandler(sender, args) {
+                    //$(".basic").select2({
+                    //    tags: true,
+                    //});
+                    $('.summernote').summernote();
+                    $('.summernote-air').summernote({
+                        airMode: true,
+                    });
+                };
+            });
+        </script>
+        <script>
+            $(document).ready(function () {
+                $(".basic").select2({
+                    //tags: true,
+                    language: {
+                        noResults: function () {
+                            return 'No Result Found';
+                        },
+                    },
+                    escapeMarkup: function (markup) {
+                        return markup;
+                    },
+                });
+
+
+                Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+                function EndRequestHandler(sender, args) {
+                    $(".basic").select2({
+                        //tags: true,
+                        language: {
+                            noResults: function () {
+                                return 'No Result Found';
+                            },
+                        },
+                        escapeMarkup: function (markup) {
+                            return markup;
+                        },
+                    });
+
+                };
+
+            });
+        </script>
+    </form>
+</body>
+</html>
